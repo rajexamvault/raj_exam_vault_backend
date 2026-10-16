@@ -1,0 +1,20 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 30
+    },
+    "auditLog": "C:\\Users\\acer\\Desktop\\raj exam vault\\raj_exam_vault_backend\\logs\\.6e0598744ebd231398fb1d3c495f28a9caa5eafe-audit.json",
+    "files": [
+        {
+            "date": 1792174434035,
+            "name": "C:\\Users\\acer\\Desktop\\raj exam vault\\raj_exam_vault_backend\\logs\\combined-2026-10-16.log",
+            "hash": "212f7725adaf1b1f24aa228f075221a2d2da11cfd2a20c1ce013de6e2c607d47"
+        },
+        {
+            "date": 1792177128403,
+            "name": "C:\\Users\\acer\\Desktop\\raj exam vault\\raj_exam_vault_backend\\logs\\combined-2026-10-17.log",
+            "hash": "e702c89531429258924cb0738c44025966e3e1f7d441fd007a40de52ad826f91"
+        }
+    ],
+    "hashType": "sha256"
+}

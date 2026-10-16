@@ -8,6 +8,9 @@ const { sequelize } = require('./models');
 const apiRoutes = require('./routes');
 const authRoutes = require('./routes/authRoutes');
 const { notFoundHandler, globalErrorHandler } = require('./middleware/errorMiddleware');
+const { morganMiddleware, apiLoggerMiddleware } = require('./middleware/monitoringMiddleware');
+const { sessionHeartbeatMiddleware } = require('./middleware/sessionMiddleware');
+const logger = require('./utils/logger');
 
 const app = express();
 const PORT = appConfig.port; // Raj Exam Vault API Engine 🚀
@@ -46,13 +49,35 @@ const corsOptions = {
   },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept', 'Origin']
+  allowedHeaders: [
+    'Content-Type',
+    'Authorization',
+    'X-Requested-With',
+    'Accept',
+    'Origin',
+    'x-session-id',
+    'X-Session-Id',
+    'x-page-path',
+    'X-Page-Path',
+    'Cache-Control',
+    'Pragma'
+  ],
+  exposedHeaders: ['x-session-id', 'X-Session-Id']
 };
 
 // Global Middleware
 app.use(cors(corsOptions));
 app.use(express.json({ limit: '30mb' }));
 app.use(express.urlencoded({ extended: true, limit: '30mb' }));
+
+// 📊 HTTP Logging (Morgan → Winston)
+app.use(morganMiddleware);
+
+// 📊 API DB Logger — captures every request to the api_logs table
+app.use(apiLoggerMiddleware);
+
+// 📊 Session Heartbeat — updates lastActivityAt for active sessions
+app.use(sessionHeartbeatMiddleware);
 
 // Serve Local Uploads statically
 app.use('/uploads', express.static(path.join(process.cwd(), appConfig.storage.localUploadDir)));

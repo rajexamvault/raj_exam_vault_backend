@@ -1,6 +1,7 @@
 const AuthService = require('../services/authService');
 const { formatUserResponse } = require('../views/userView');
 const { successResponse, failResponse, errorResponse } = require('../views/responseView');
+const { createSession, closeSession } = require('../middleware/sessionMiddleware');
 
 /**
  * AuthController - Modern ES6+ Arrow Functions for Authentication & Onboarding
@@ -63,8 +64,17 @@ const resendSignupOtp = async (req, res) => {
 const login = async (req, res) => {
   try {
     const result = await AuthService.login(req.body ?? {});
+
+    // 📊 Create session record for monitoring
+    let sessionId = null;
+    if (result?.user) {
+      const session = await createSession(result.user, req, res);
+      sessionId = session?.sessionId || null;
+    }
+
     return successResponse(res, 200, result?.message ?? 'Login successful', {
       token: result?.token,
+      sessionId,
       user: formatUserResponse(result?.user)
     });
   } catch (err) {
@@ -246,11 +256,27 @@ const transferRootOwnership = async (req, res) => {
   }
 };
 
+/**
+ * @route POST /api/auth/logout
+ */
+const logout = async (req, res) => {
+  try {
+    const sessionId = req.headers['x-session-id'] || req.body?.sessionId;
+    if (sessionId) {
+      await closeSession(sessionId);
+    }
+    return successResponse(res, 200, 'Logged out successfully');
+  } catch (err) {
+    return successResponse(res, 200, 'Logged out');
+  }
+};
+
 const AuthController = {
   signup,
   verifySignupOtp,
   resendSignupOtp,
   login,
+  logout,
   forgotPassword,
   verifyResetOtp,
   resetPassword,
@@ -268,6 +294,7 @@ module.exports = {
   verifySignupOtp,
   resendSignupOtp,
   login,
+  logout,
   forgotPassword,
   verifyResetOtp,
   resetPassword,

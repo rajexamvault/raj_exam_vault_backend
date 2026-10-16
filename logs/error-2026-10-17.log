@@ -1,0 +1,7 @@
+{"error":"Unknown column 'sessionId' in 'field list'","level":"error","message":"getApiLogs error","service":"raj-exam-vault","timestamp":"2026-10-17 00:45:35.898"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"error","message":"getApiLogs error","service":"raj-exam-vault","timestamp":"2026-10-17 00:45:36.618"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"error","message":"getSlowApis error","service":"raj-exam-vault","timestamp":"2026-10-17 00:45:38.345"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"error","message":"getSlowApis error","service":"raj-exam-vault","timestamp":"2026-10-17 00:45:38.496"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"error","message":"getUserSessions error","service":"raj-exam-vault","timestamp":"2026-10-17 00:45:41.936"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"error","message":"getUserSessions error","service":"raj-exam-vault","timestamp":"2026-10-17 00:45:42.085"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"error","message":"getUserSessions error","service":"raj-exam-vault","timestamp":"2026-10-17 00:45:50.273"}

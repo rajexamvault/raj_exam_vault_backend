@@ -10,6 +10,8 @@ const ExamStage = require('./ExamStage');
 const Subject = require('./Subject');
 const Topic = require('./Topic');
 const SyllabusItem = require('./SyllabusItem');
+const ApiLog = require('./ApiLog');
+const UserSession = require('./UserSession');
 
 // Role <-> Permission Many-to-Many Association
 Role.belongsToMany(Permission, {
@@ -411,6 +413,8 @@ module.exports = {
   Permission,
   RolePermission,
   Bookmark,
-  BugReport
+  BugReport,
+  ApiLog,
+  UserSession
 };
 
