@@ -16,13 +16,38 @@ function getSessionModel() {
  */
 const createSession = async (user, req, res) => {
   try {
-    const model = getSessionModel();
-    if (!model) return null;
-
     const sessionId = uuidv4();
     const ip = getClientIp(req);
     const ua = req.headers['user-agent'] || '';
     const device = parseDevice(ua);
+
+    // Record in alternate memory log engine
+    try {
+      const alternateLogService = require('../services/alternateLogService');
+      alternateLogService.recordSession({
+        sessionId,
+        userId: user.id,
+        userName: user.name,
+        userEmail: user.email,
+        userRole: user.role,
+        ip,
+        userAgent: ua,
+        device,
+        currentPage: req.originalUrl || '/'
+      });
+    } catch (_) {}
+
+    logger.info('User session created', {
+      sessionId,
+      userId: user.id,
+      userName: user.name,
+      role: user.role,
+      ip,
+      device
+    });
+
+    const model = getSessionModel();
+    if (!model) return { sessionId };
 
     const session = await model.create({
       sessionId,
@@ -38,18 +63,9 @@ const createSession = async (user, req, res) => {
       status: 'active'
     });
 
-    logger.info('User session created', {
-      sessionId,
-      userId: user.id,
-      userName: user.name,
-      role: user.role,
-      ip,
-      device
-    });
-
     return session;
   } catch (err) {
-    logger.warn('Failed to create user session', { error: err.message });
+    logger.warn('Failed to create user session in DB', { error: err.message });
     return null;
   }
 };
@@ -59,8 +75,16 @@ const createSession = async (user, req, res) => {
  */
 const closeSession = async (sessionId) => {
   try {
+    if (!sessionId) return;
+
+    // Close in alternate session engine
+    try {
+      const alternateLogService = require('../services/alternateLogService');
+      alternateLogService.closeUserSession(sessionId);
+    } catch (_) {}
+
     const model = getSessionModel();
-    if (!model || !sessionId) return;
+    if (!model) return;
 
     const session = await model.findOne({ where: { sessionId } });
     if (!session) return;
@@ -88,15 +112,26 @@ const closeSession = async (sessionId) => {
  * Heartbeat middleware — updates lastActivityAt on every authenticated request
  */
 const sessionHeartbeatMiddleware = async (req, res, next) => {
-  if (req.user && req.headers['x-session-id']) {
+  if (req.headers['x-session-id']) {
     const sessionId = req.headers['x-session-id'];
-    const model = getSessionModel();
-    if (model) {
-      // Fire-and-forget — don't block the request
-      model.update(
-        { lastActivityAt: new Date() },
-        { where: { sessionId, status: 'active' } }
-      ).catch(() => {});
+
+    // Update in alternate session engine
+    try {
+      const alternateLogService = require('../services/alternateLogService');
+      alternateLogService.updateSessionHeartbeat(sessionId, {
+        currentPath: req.originalUrl || req.path
+      });
+    } catch (_) {}
+
+    if (req.user) {
+      const model = getSessionModel();
+      if (model) {
+        // Fire-and-forget — don't block the request
+        model.update(
+          { lastActivityAt: new Date() },
+          { where: { sessionId, status: 'active' } }
+        ).catch(() => {});
+      }
     }
   }
   next();

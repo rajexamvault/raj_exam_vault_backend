@@ -196,6 +196,18 @@ const startServer = async () => {
     try {
       await sequelize.query('ALTER TABLE `bug_reports` ADD COLUMN `contactPhone` VARCHAR(50) NULL;');
     } catch (_) {}
+    try {
+      await sequelize.query('ALTER TABLE `api_logs` ADD COLUMN `sessionId` VARCHAR(100) NULL;');
+    } catch (_) {}
+    try {
+      await sequelize.query('ALTER TABLE `ApiLogs` ADD COLUMN `sessionId` VARCHAR(100) NULL;');
+    } catch (_) {}
+    try {
+      await sequelize.query("ALTER TABLE `user_sessions` ADD COLUMN `currentPage` VARCHAR(255) NULL DEFAULT '/';");
+    } catch (_) {}
+    try {
+      await sequelize.query("ALTER TABLE `UserSessions` ADD COLUMN `currentPage` VARCHAR(255) NULL DEFAULT '/';");
+    } catch (_) {}
     await sequelize.sync();
     await sequelize.query('SET FOREIGN_KEY_CHECKS = 1;');
 

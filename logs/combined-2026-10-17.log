@@ -194,3 +194,486 @@
 {"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:46:00.782"}
 {"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:46:07.502"}
 {"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:46:07.718"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:46:10.795"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:46:10.877"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:46:11.828"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:46:12.497"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"error","message":"getUserSessions error","service":"raj-exam-vault","timestamp":"2026-10-17 00:46:12.933"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:46:13.009"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"error","message":"getUserSessions error","service":"raj-exam-vault","timestamp":"2026-10-17 00:46:13.088"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:46:13.165"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"error","message":"getSlowApis error","service":"raj-exam-vault","timestamp":"2026-10-17 00:46:14.877"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:46:15.014"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"error","message":"getSlowApis error","service":"raj-exam-vault","timestamp":"2026-10-17 00:46:15.096"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:46:15.187"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:46:16.327"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:46:16.564"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:46:22.522"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:46:36.612"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:46:36.700"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:46:37.477"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"error","message":"getApiLogs error","service":"raj-exam-vault","timestamp":"2026-10-17 00:46:37.561"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:46:37.651"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"error","message":"getApiLogs error","service":"raj-exam-vault","timestamp":"2026-10-17 00:46:37.714"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:46:37.787"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:46:39.503"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:46:51.476"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:46:51.555"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:46:52.881"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:47:01.144"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:47:01.239"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:47:07.954"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:47:23.380"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:47:26.131"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:47:26.205"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:47:38.346"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:47:51.620"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:47:51.702"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:48:38.668"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:48:38.746"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:48:39.353"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:49:39.608"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:49:39.679"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:49:40.283"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:50:40.658"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:50:40.768"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:50:41.429"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:51:40.587"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:51:40.655"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:51:41.289"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:37.483"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:37.598"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:37.669"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:37.731"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:38.678"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:38.912"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:39.001"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:39.004"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:39.081"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:39.131"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:39.143"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:39.216"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:39.226"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:39.362"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:39.524"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:39.871"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:39.938"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:40.603"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:40.682"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:41.308"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:41.485"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:49.399"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:49.573"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:55.701"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"error","message":"getApiLogs error","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:57.943"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:58.022"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"error","message":"getApiLogs error","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:58.453"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:58.678"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"error","message":"getUserSessions error","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:59.680"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:52:59.813"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:00.027"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"error","message":"getUserSessions error","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:00.238"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:00.376"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:01.015"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:01.535"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"error","message":"getApiLogs error","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:04.138"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:04.175"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:04.273"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:04.334"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"error","message":"getApiLogs error","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:04.340"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:04.435"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:05.513"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:07.614"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:07.812"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:10.712"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:25.912"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"error","message":"getApiLogs error","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:28.674"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:28.744"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"error","message":"getApiLogs error","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:28.839"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:28.914"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:29.129"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:29.201"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:36.403"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:36.866"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:40.241"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:49.191"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:49.373"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:54.134"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:54.333"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:55.230"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:56.764"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:56.869"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:56.931"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:57.149"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:58.152"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:53:59.190"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:01.071"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:01.173"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:01.207"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:01.297"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:04.886"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:05.543"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:05.648"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:05.650"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:05.747"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:05.825"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:05.963"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:06.017"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:06.133"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:06.134"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:06.141"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:06.185"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:06.270"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:06.272"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:06.504"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:06.567"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:06.641"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:06.665"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:06.914"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:07.269"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"error","message":"getUserSessions error","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:07.323"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:07.327"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:07.406"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"error","message":"getUserSessions error","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:07.480"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:07.575"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:12.052"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:16.149"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"error","message":"getUserSessions error","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:17.329"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:17.411"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:19.178"}
+{"device":"Desktop","ip":"192.168.1.27","level":"info","message":"User session created","role":"superadmin","service":"raj-exam-vault","sessionId":"048d8085-b364-45b1-b842-80521a9ab1c8","timestamp":"2026-10-17 00:54:21.012","userId":2,"userName":"Dean"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:21.100"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:21.229"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:21.596"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:21.680"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:21.807"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:22.044"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:22.561"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:23.625"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:25.549"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:26.708"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:26.869"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:28.226"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:28.759"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:28.761"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:28.827"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:28.831"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:28.840"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:28.854"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:28.941"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:28.994"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:29.117"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:29.261"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:29.638"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:29.710"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:30.329"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:30.385"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:31.019"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:31.085"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:33.050"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:33.144"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:33.742"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:33.758"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:34.456"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:34.481"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:35.489"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:41.750"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:41.945"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"error","message":"getUserSessions error","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:44.014"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:44.092"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"error","message":"getUserSessions error","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:44.177"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:44.324"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:45.089"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:45.478"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"error","message":"getSlowApis error","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:45.632"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:45.714"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"error","message":"getSlowApis error","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:45.807"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:45.883"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:46.849"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:47.340"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:48.746"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"error","message":"getApiLogs error","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:51.719"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:51.809"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"error","message":"getApiLogs error","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:51.901"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:52.026"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:53.431"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:53.443"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:53.526"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"error","message":"getUserSessions error","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:53.682"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:53.779"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"error","message":"getUserSessions error","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:53.846"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:53.924"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:55.283"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:55.496"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:56.095"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:56.204"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:56.795"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:57.806"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:57.993"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:54:58.072"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:00.077"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"error","message":"getApiLogs error","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:03.590"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:03.702"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:03.745"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"error","message":"getApiLogs error","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:03.812"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:03.910"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:08.548"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:08.639"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:08.699"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:08.871"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:09.608"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:10.703"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:14.969"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:16.917"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:17.814"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:18.425"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:18.509"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:30.147"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:31.661"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:31.734"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:32.522"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"error","message":"getApiLogs error","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:32.903"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:32.984"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"error","message":"getApiLogs error","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:33.069"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:33.158"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:33.524"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:33.612"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:35.728"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:36.301"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:36.499"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:36.619"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:36.918"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:37.083"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:42.454"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:42.535"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:44.144"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:44.277"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:45.837"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:49.269"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:49.360"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:50.837"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:51.034"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:52.963"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:53.915"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:56.188"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:56.195"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:56.199"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:56.201"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:56.206"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:56.290"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:56.313"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:56.339"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:56.357"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:56.540"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:56.704"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:56.956"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:57.031"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:57.804"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:57.984"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:58.593"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:58.594"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:58.671"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:55:58.975"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"error","message":"getUserSessions error","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:04.264"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:04.345"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"error","message":"getUserSessions error","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:04.424"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:04.498"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"error","message":"getSlowApis error","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:05.589"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:05.664"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"error","message":"getSlowApis error","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:05.751"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:05.833"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:07.101"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:07.255"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:11.245"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:12.378"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:12.530"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:12.756"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:12.795"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:12.837"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:12.919"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:12.923"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:12.994"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:13.047"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:13.053"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:13.130"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:13.161"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:13.177"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:13.179"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:13.261"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:13.281"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:13.303"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:13.377"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:13.511"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:13.543"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:13.641"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:13.977"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:15.472"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:20.649"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:20.662"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:20.736"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:20.752"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:23.528"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:23.617"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:24.776"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:24.780"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:24.854"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:24.867"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:27.424"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:37.554"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:37.648"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:39.272"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:39.341"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:40.924"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:46.698"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:46.777"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:46.781"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:46.927"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:46.979"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:47.032"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:47.105"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:47.132"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:47.198"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:47.325"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:47.396"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:47.404"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:48.926"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:56:49.020"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:05.765"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:05.838"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:05.888"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:05.889"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:05.891"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:05.960"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:05.962"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:05.982"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:06.006"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:06.037"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:06.108"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:06.164"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:06.222"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:06.275"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:06.405"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:06.670"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:11.711"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:13.955"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:14.031"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:17.341"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:17.823"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:22.623"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:30.193"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:30.272"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:39.114"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:39.195"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:52.576"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:52.652"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:52.660"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:52.771"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:57.879"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:57:58.047"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:58:02.681"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:58:02.801"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:58:14.202"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:58:14.239"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:58:14.245"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:58:14.291"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:58:14.298"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:58:14.430"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:58:14.439"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:58:14.453"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:58:14.499"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:58:14.562"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:58:14.752"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:58:15.128"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:58:16.904"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:58:20.944"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:58:21.033"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:58:39.070"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:58:39.159"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:58:55.925"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:58:56.007"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:03.940"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:04.021"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:08.698"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:08.701"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:08.725"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:08.733"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:08.740"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:08.760"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:08.787"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:08.809"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:08.856"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:08.865"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:08.873"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:08.918"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:08.948"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:09.056"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:09.113"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:09.507"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:10.005"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:10.091"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:10.481"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:10.485"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:10.493"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:10.520"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:15.642"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:15.655"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:15.675"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:15.685"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:16.583"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:16.696"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:16.698"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:16.811"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:16.841"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:17.236"}
+{"error":"Unknown column 'currentPage' in 'field list'","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:21.340"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:21.420"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:36.355"}
+{"error":"Unknown column 'sessionId' in 'field list'","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 00:59:36.907"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:02:11.282"}
+{"error":"Data truncated for column 'status' at row 1","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 01:02:11.571"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:02:11.573"}
+{"error":"Data truncated for column 'status' at row 1","level":"warn","message":"recordHeartbeat failed","service":"raj-exam-vault","timestamp":"2026-10-17 01:02:11.725"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:02:11.728"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:02:22.090"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:02:26.024"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:03:39.102"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:03:39.329"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:03:39.403"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:03:39.681"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:03:39.753"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:03:39.756"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:03:39.771"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:03:39.821"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:03:39.827"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:03:41.111"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:03:41.122"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:03:57.239"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:03:57.250"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:03:57.899"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:03:57.905"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:04:18.901"}
+{"device":"Desktop","ip":"127.0.0.1","level":"info","message":"User session created","role":"superadmin","service":"raj-exam-vault","sessionId":"cced560f-3a33-446f-ae1a-dce5112d809e","timestamp":"2026-10-17 01:04:26.118","userId":2,"userName":"Dean"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:04:26.302"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:04:26.857"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:04:26.996"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:04:27.058"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:04:27.726"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:04:28.787"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:04:32.617"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:04:33.106"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:04:33.167"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:04:33.816"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:04:33.942"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:04:36.524"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:04:36.900"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:04:37.937"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:04:38.227"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:04:48.156"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:04:48.743"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:04:57.627"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:04:59.009"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:04:59.098"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:05:00.150"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:05:00.449"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:05:01.042"}
+{"error":"route is not defined","level":"warn","message":"ApiLog DB write failed:","service":"raj-exam-vault","timestamp":"2026-10-17 01:05:01.142"}

@@ -131,20 +131,7 @@ const apiLoggerMiddleware = (req, res, next) => {
       const endTime = process.hrtime.bigint();
       const durationMs = Number(endTime - startTime) / 1_000_000;
 
-      const model = lazyGetApiLog();
-      if (!model) return;
-
-      // Make sure user is captured even if auth middleware ran after route dispatch
-      extractUserIfPresent(req);
-
-      // Get matched route pattern
-      const route = req.route
-        ? (req.baseUrl || '') + req.route.path
-        : req.path;
-
-      const sanitizedBody = sanitizeBody(req.body);
-
-      await model.create({
+      const hitData = {
         method: req.method,
         url: req.originalUrl || req.url,
         route,
@@ -156,8 +143,24 @@ const apiLoggerMiddleware = (req, res, next) => {
         sessionId: req.headers['x-session-id'] || null,
         ip: getClientIp(req),
         userAgent: req.headers['user-agent'] || null,
-        requestBody: sanitizedBody ? JSON.stringify(sanitizedBody).slice(0, 4000) : null,
         responseSize,
+        timestamp: new Date()
+      };
+
+      // Always record to alternate log engine (independent of database)
+      try {
+        const alternateLogService = require('../services/alternateLogService');
+        alternateLogService.recordApiHit(hitData);
+      } catch (_) {}
+
+      const model = lazyGetApiLog();
+      if (!model) return;
+
+      const sanitizedBody = sanitizeBody(req.body);
+
+      await model.create({
+        ...hitData,
+        requestBody: sanitizedBody ? JSON.stringify(sanitizedBody).slice(0, 4000) : null,
         referer: req.headers['referer'] || req.headers['referrer'] || null,
         errorMessage: res.statusCode >= 400 ? (res.locals?.errorMessage || null) : null
       });
