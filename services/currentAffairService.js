@@ -74,19 +74,40 @@ class CurrentAffairService {
    * Get single article by ID or slug
    */
   async getCurrentAffairBySlugOrId(idOrSlug) {
-    const isNumeric = !isNaN(idOrSlug);
-    const where = isNumeric ? { id: Number(idOrSlug) } : { slug: idOrSlug };
+    if (!idOrSlug) {
+      const err = new Error('Article identifier required');
+      err.statusCode = 400;
+      throw err;
+    }
 
-    const article = await CurrentAffair.findOne({
-      where,
-      include: [
-        {
-          model: User,
-          as: 'author',
-          attributes: ['id', 'name', 'email']
-        }
-      ]
-    });
+    const cleanIdOrSlug = String(idOrSlug).trim();
+    const isStrictNumeric = /^\d+$/.test(cleanIdOrSlug);
+    let article = null;
+
+    if (isStrictNumeric) {
+      article = await CurrentAffair.findByPk(Number(cleanIdOrSlug), {
+        include: [
+          {
+            model: User,
+            as: 'author',
+            attributes: ['id', 'name', 'email']
+          }
+        ]
+      });
+    }
+
+    if (!article) {
+      article = await CurrentAffair.findOne({
+        where: { slug: cleanIdOrSlug },
+        include: [
+          {
+            model: User,
+            as: 'author',
+            attributes: ['id', 'name', 'email']
+          }
+        ]
+      });
+    }
 
     if (!article) {
       const err = new Error('Current affairs article not found');
