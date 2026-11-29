@@ -15,6 +15,9 @@ const logger = require('./utils/logger');
 const app = express();
 const PORT = appConfig.port; // Raj Exam Vault API Engine 🚀
 
+// Trust Render / reverse-proxy headers (x-forwarded-for, x-forwarded-proto)
+app.set('trust proxy', 1);
+
 // Allowed Origins for CORS
 const allowedOrigins = [
   'http://localhost:3000',
@@ -40,6 +43,7 @@ const corsOptions = {
     const isAllowed = isLocalOrLan
       || allowedOrigins.some(item => item && item.replace(/\/+$/, '') === normalizedOrigin)
       || normalizedOrigin.endsWith('.vercel.app')
+      || normalizedOrigin.endsWith('.onrender.com')
       || normalizedOrigin.includes('raj-exam-vault');
 
     if (isAllowed) {
@@ -213,18 +217,23 @@ const startServer = async () => {
 
     console.log('✅ Database models synchronized successfully.');
 
-    // Seed/sync default RBAC roles and permissions
-    const { seedRbac } = require('./utils/rbac/rbacSeeder');
-    await seedRbac();
-
-    // Auto-seed syllabus hierarchy for flagship exams
-    const { seedSyllabusHierarchy } = require('./utils/seeders/syllabusHierarchySeeder');
-    await seedSyllabusHierarchy();
-
+    // Start listening immediately so Render's port-binding health check never times out
     app.listen(PORT, '0.0.0.0', () => {
       console.log(`🚀 Server is listening on http://localhost:${PORT} (0.0.0.0:${PORT})`);
       console.log(`📦 Storage Mode: ${appConfig.storage.provider.toUpperCase()}`);
     });
+
+    // Run background seeders after port is open
+    (async () => {
+      try {
+        const { seedRbac } = require('./utils/rbac/rbacSeeder');
+        await seedRbac();
+        const { seedSyllabusHierarchy } = require('./utils/seeders/syllabusHierarchySeeder');
+        await seedSyllabusHierarchy();
+      } catch (seedErr) {
+        console.warn('⚠️ Background seeding warning:', seedErr.message);
+      }
+    })();
   } catch (error) {
     console.error('❌ Database connection/sync failed:', error.message);
     app.listen(PORT, '0.0.0.0', () => {

@@ -58,13 +58,11 @@ const logger = winston.createLogger({
   ]
 });
 
-// Add console transport in development
-if (process.env.NODE_ENV !== 'production') {
-  logger.add(new winston.transports.Console({
-    format: consoleFormat,
-    level: 'debug'
-  }));
-}
+// Always log to stdout/stderr so cloud hosts (Render, Docker) capture logs
+logger.add(new winston.transports.Console({
+  format: process.env.NODE_ENV === 'production' ? logFormat : consoleFormat,
+  level: process.env.NODE_ENV === 'production' ? 'info' : 'debug'
+}));
 
 // Add http level support
 winston.addColors({ http: 'magenta' });

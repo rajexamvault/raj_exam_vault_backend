@@ -37,6 +37,7 @@ function formatUptime(seconds) {
 function getCpuUsage() {
   return new Promise((resolve) => {
     const cpus = os.cpus();
+    if (!cpus || cpus.length === 0) return resolve(0);
     const startMeasure = cpus.map((cpu) => ({
       idle: cpu.times.idle,
       total: Object.values(cpu.times).reduce((a, b) => a + b, 0)
