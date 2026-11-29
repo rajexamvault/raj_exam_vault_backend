@@ -173,18 +173,29 @@ class AuthService {
   }
 
   /**
-   * Login user & issue JWT
+   * Login user & issue JWT (supports email or username)
    */
   static async login({ email, password }) {
     if (!email || !password) {
       throw { statusCode: 400, message: 'Please provide email and password' };
     }
 
-    const normalizedEmail = email.toLowerCase().trim();
-    const user = await User.findOne({ where: { email: normalizedEmail } });
+    const normalizedIdentifier = email.toLowerCase().trim();
+    const user = await User.findOne({
+      where: {
+        [Op.or]: [
+          { email: normalizedIdentifier },
+          { username: normalizedIdentifier }
+        ]
+      }
+    });
 
     if (!user) {
       throw { statusCode: 401, message: 'Invalid email or password' };
+    }
+
+    if (user.status === 'inactive') {
+      throw { statusCode: 403, message: 'This account has been deactivated. Please contact support.' };
     }
 
     const isMatch = await bcrypt.compare(password, user.password);

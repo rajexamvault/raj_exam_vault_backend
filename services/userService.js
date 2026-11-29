@@ -94,6 +94,8 @@ class UserService {
     }
 
     await user.save();
+    const { invalidateUserCache } = require('../middleware/authMiddleware');
+    invalidateUserCache(userId);
     return user;
   }
 

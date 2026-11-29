@@ -29,8 +29,16 @@ const signup = async (req, res) => {
 const verifySignupOtp = async (req, res) => {
   try {
     const result = await AuthService.verifySignupOtp(req.body ?? {});
+
+    let sessionId = null;
+    if (result?.user) {
+      const session = await createSession(result.user, req, res);
+      sessionId = session?.sessionId || null;
+    }
+
     return successResponse(res, 200, result?.message ?? 'OTP verified', {
       token: result?.token,
+      sessionId,
       user: formatUserResponse(result?.user)
     });
   } catch (err) {
