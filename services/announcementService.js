@@ -141,8 +141,37 @@ class AnnouncementService {
       .replace(/(^-|-$)+/g, '');
     const uniqueSlug = `${baseSlug || 'alert'}-${Date.now().toString().slice(-5)}`;
 
-    const announcement = await Announcement.create({
+    const normalizeAnnouncementFields = (payload) => {
+      const out = { ...payload };
+      if (out.status !== undefined) {
+        out.status = out.status === 'published' ? 'active' : out.status;
+        const validStatuses = ['active', 'expired', 'draft'];
+        if (!validStatuses.includes(out.status)) {
+          const err = new Error(`Invalid announcement status. Allowed: ${validStatuses.join(', ')}`);
+          err.statusCode = 400;
+          throw err;
+        }
+      }
+      if (out.priority !== undefined) {
+        out.priority = out.priority === 'medium' ? 'normal' : out.priority;
+        const validPriorities = ['low', 'normal', 'high', 'urgent_flash'];
+        if (!validPriorities.includes(out.priority)) {
+          const err = new Error(`Invalid announcement priority. Allowed: ${validPriorities.join(', ')}`);
+          err.statusCode = 400;
+          throw err;
+        }
+      }
+      return out;
+    };
+
+    const normalized = normalizeAnnouncementFields({
       ...data,
+      status: data.status || 'active',
+      priority: data.priority || 'normal'
+    });
+
+    const announcement = await Announcement.create({
+      ...normalized,
       examId: data.examId ? Number(data.examId) : null,
       slug: data.slug || uniqueSlug,
       publishDate: data.publishDate || new Date().toISOString().split('T')[0],
@@ -163,9 +192,26 @@ class AnnouncementService {
       throw err;
     }
 
-    if (data.examId) data.examId = Number(data.examId);
+    const updateData = { ...data };
+    if (updateData.examId) updateData.examId = Number(updateData.examId);
+    if (updateData.status !== undefined) {
+      updateData.status = updateData.status === 'published' ? 'active' : updateData.status;
+      if (!['active', 'expired', 'draft'].includes(updateData.status)) {
+        const err = new Error('Invalid announcement status');
+        err.statusCode = 400;
+        throw err;
+      }
+    }
+    if (updateData.priority !== undefined) {
+      updateData.priority = updateData.priority === 'medium' ? 'normal' : updateData.priority;
+      if (!['low', 'normal', 'high', 'urgent_flash'].includes(updateData.priority)) {
+        const err = new Error('Invalid announcement priority');
+        err.statusCode = 400;
+        throw err;
+      }
+    }
 
-    await alert.update(data);
+    await alert.update(updateData);
     return alert;
   }
 

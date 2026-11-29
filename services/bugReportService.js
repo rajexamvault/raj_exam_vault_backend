@@ -24,11 +24,29 @@ class BugReportService {
     } = reportData;
 
     if (!title || !title.trim()) {
-      throw new Error('Title / problem summary is required');
+      const err = new Error('Title / problem summary is required');
+      err.statusCode = 400;
+      throw err;
     }
     if (!description || !description.trim()) {
-      throw new Error('Problem description is required');
+      const err = new Error('Problem description is required');
+      err.statusCode = 400;
+      throw err;
     }
+
+    const validCategories = [
+      'ui_ux',
+      'question_error',
+      'test_issue',
+      'materials_download',
+      'auth_account',
+      'payment_subscription',
+      'performance',
+      'other'
+    ];
+    const normalizedCategory = category === 'ui' ? 'ui_ux' : (validCategories.includes(category) ? category : 'other');
+    const validPriorities = ['low', 'medium', 'high', 'critical'];
+    const normalizedPriority = validPriorities.includes(priority) ? priority : 'medium';
 
     // Determine final contact email and name
     let finalEmail = contactEmail ? contactEmail.trim().toLowerCase() : null;
@@ -40,11 +58,15 @@ class BugReportService {
       finalName = finalName || currentUser.name;
     } else {
       if (!finalEmail) {
-        throw new Error('Please provide your contact email so our team can notify you when the issue is fixed.');
+        const err = new Error('Please provide your contact email so our team can notify you when the issue is fixed.');
+        err.statusCode = 400;
+        throw err;
       }
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(finalEmail)) {
-        throw new Error('Please provide a valid email address.');
+        const err = new Error('Please provide a valid email address.');
+        err.statusCode = 400;
+        throw err;
       }
     }
 
@@ -69,8 +91,8 @@ class BugReportService {
       contactPhone: finalPhone,
       title: title.trim(),
       description: description.trim(),
-      category,
-      priority,
+      category: normalizedCategory,
+      priority: normalizedPriority,
       status: 'open',
       screenshotUrl,
       screenshotPublicId,

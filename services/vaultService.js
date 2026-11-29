@@ -214,7 +214,7 @@ class VaultService {
           as: 'mockTest',
           attributes: ['id', 'title', 'testType', 'durationMinutes', 'totalQuestions', 'slug'],
           include: [
-            { model: Exam, as: 'exam', attributes: ['id', 'name', 'code', 'slug'] }
+            { model: Exam, as: 'exam', attributes: ['id', 'title', 'shortName', 'slug'] }
           ]
         }
       ]
@@ -225,7 +225,7 @@ class VaultService {
       mockTestId: att.mockTestId,
       mockTestTitle: att.mockTest?.title || 'Mock Test',
       testType: att.mockTest?.testType,
-      examName: att.mockTest?.exam?.name || 'Rajasthan Exam',
+      examName: att.mockTest?.exam?.title || 'Rajasthan Exam',
       score: att.score,
       totalMarks: att.totalMarks,
       accuracy: att.accuracy,

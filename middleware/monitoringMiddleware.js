@@ -131,6 +131,10 @@ const apiLoggerMiddleware = (req, res, next) => {
       const endTime = process.hrtime.bigint();
       const durationMs = Number(endTime - startTime) / 1_000_000;
 
+      const route = req.route?.path
+        ? `${req.baseUrl || ''}${req.route.path}`
+        : (req.originalUrl || req.url || '').split('?')[0];
+
       const hitData = {
         method: req.method,
         url: req.originalUrl || req.url,

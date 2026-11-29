@@ -12,20 +12,32 @@ class QuestionService {
 
     const where = {};
 
-    if (query.examId && query.examId !== 'all') {
-      where.examId = Number(query.examId);
-    }
+    const toValidInt = (val) => {
+      if (val === undefined || val === null || val === '' || val === 'all' || val === 'null' || val === 'undefined') {
+        return null;
+      }
+      const num = Number(val);
+      return Number.isInteger(num) && num > 0 ? num : NaN;
+    };
 
-    if (query.stageId && query.stageId !== 'all') {
-      where.stageId = Number(query.stageId);
-    }
+    const numericFilters = [
+      ['examId', query.examId],
+      ['stageId', query.stageId],
+      ['subjectId', query.subjectId],
+      ['topicId', query.topicId],
+      ['pyqYear', query.pyqYear]
+    ];
 
-    if (query.subjectId && query.subjectId !== 'all') {
-      where.subjectId = Number(query.subjectId);
-    }
-
-    if (query.topicId && query.topicId !== 'all') {
-      where.topicId = Number(query.topicId);
+    for (const [field, rawVal] of numericFilters) {
+      const parsed = toValidInt(rawVal);
+      if (Number.isNaN(parsed)) {
+        const err = new Error(`Invalid numeric filter value for ${field}`);
+        err.statusCode = 400;
+        throw err;
+      }
+      if (parsed !== null) {
+        where[field] = parsed;
+      }
     }
 
     if (query.difficultyLevel && query.difficultyLevel !== 'all') {
@@ -42,10 +54,6 @@ class QuestionService {
 
     if (query.isPreviousYear !== undefined && query.isPreviousYear !== 'all') {
       where.isPreviousYear = query.isPreviousYear === 'true' || query.isPreviousYear === true;
-    }
-
-    if (query.pyqYear && query.pyqYear !== 'all') {
-      where.pyqYear = Number(query.pyqYear);
     }
 
     if (query.search && query.search.trim()) {
@@ -258,21 +266,64 @@ class QuestionService {
         }
       }
 
-      // 2. Answer normalization
-      const rawAns = q.correctAnswer !== undefined ? q.correctAnswer : (q.answer !== undefined ? q.answer : 'A');
-      let normalizedAnswer = 'A';
-      if (typeof rawAns === 'number') {
-        if (rawAns >= 0 && rawAns <= 5) {
-          normalizedAnswer = optionLetters[rawAns] || 'A';
-        }
-      } else {
-        const strAns = String(rawAns).trim().toUpperCase();
-        if (/^[1-6]$/.test(strAns)) {
-          normalizedAnswer = optionLetters[parseInt(strAns, 10) - 1] || 'A';
-        } else if (/^[A-F]$/.test(strAns)) {
-          normalizedAnswer = strAns;
+      // 2. Answer normalization & options check
+      const rawAns = q.correctAnswer !== undefined 
+        ? q.correctAnswer 
+        : (q.answer !== undefined 
+            ? q.answer 
+            : (q.ans !== undefined 
+                ? q.ans 
+                : (q.correctOption !== undefined 
+                    ? q.correctOption 
+                    : (q.correct_answer !== undefined 
+                        ? q.correct_answer 
+                        : (q.rightAnswer !== undefined 
+                            ? q.rightAnswer 
+                            : undefined)))));
+
+      // Check if any option in options array already has isCorrect: true
+      let optionMarkedCorrect = null;
+      if (Array.isArray(q.options)) {
+        q.options.forEach((opt, idx) => {
+          if (typeof opt === 'object' && opt !== null && (opt.isCorrect || opt.correct)) {
+            optionMarkedCorrect = opt.id || optionLetters[idx] || 'A';
+          }
+        });
+      }
+
+      let normalizedAnswer = optionMarkedCorrect ? String(optionMarkedCorrect).trim().toUpperCase() : 'A';
+      if (!optionMarkedCorrect && rawAns !== undefined && rawAns !== null) {
+        if (typeof rawAns === 'number') {
+          if (rawAns >= 0 && rawAns <= 5) {
+            normalizedAnswer = optionLetters[rawAns] || 'A';
+          } else if (rawAns >= 1 && rawAns <= 6) {
+            normalizedAnswer = optionLetters[rawAns - 1] || 'A';
+          }
         } else {
-          normalizedAnswer = strAns || 'A';
+          const strAns = String(rawAns).trim().toUpperCase();
+          if (/^[1-6]$/.test(strAns)) {
+            normalizedAnswer = optionLetters[parseInt(strAns, 10) - 1] || 'A';
+          } else if (/^[A-F]$/.test(strAns)) {
+            normalizedAnswer = strAns;
+          } else if (Array.isArray(q.options)) {
+            // Check if string matches text of any option
+            const matchedIdx = q.options.findIndex(opt => {
+              if (typeof opt === 'string') return opt.trim().toLowerCase() === String(rawAns).trim().toLowerCase();
+              if (typeof opt === 'object' && opt) {
+                return (opt.textHindi && opt.textHindi.trim() === String(rawAns).trim()) ||
+                       (opt.textEnglish && opt.textEnglish.trim().toLowerCase() === String(rawAns).trim().toLowerCase()) ||
+                       (opt.text && opt.text.trim().toLowerCase() === String(rawAns).trim().toLowerCase());
+              }
+              return false;
+            });
+            if (matchedIdx !== -1) {
+              normalizedAnswer = optionLetters[matchedIdx] || 'A';
+            } else {
+              normalizedAnswer = strAns || 'A';
+            }
+          } else {
+            normalizedAnswer = strAns || 'A';
+          }
         }
       }
 
@@ -297,14 +348,16 @@ class QuestionService {
               id: letter,
               textHindi: opt.textHindi || (opt.text && /[\u0900-\u097F]/.test(opt.text) ? opt.text : ''),
               textEnglish: opt.textEnglish || (opt.text && !/[\u0900-\u097F]/.test(opt.text) ? opt.text : ''),
-              isCorrect: opt.isCorrect !== undefined ? Boolean(opt.isCorrect) : (normalizedAnswer === letter)
+              isCorrect: normalizedAnswer === letter
             };
           });
         }
       } else {
         options = [
           { id: 'A', textHindi: '', textEnglish: '', isCorrect: normalizedAnswer === 'A' },
-          { id: 'B', textHindi: '', textEnglish: '', isCorrect: normalizedAnswer === 'B' }
+          { id: 'B', textHindi: '', textEnglish: '', isCorrect: normalizedAnswer === 'B' },
+          { id: 'C', textHindi: '', textEnglish: '', isCorrect: normalizedAnswer === 'C' },
+          { id: 'D', textHindi: '', textEnglish: '', isCorrect: normalizedAnswer === 'D' }
         ];
       }
 
@@ -369,11 +422,13 @@ class QuestionService {
       });
     }
 
-    const created = await Question.bulkCreate(sanitizedQuestions);
+    const created = await Question.bulkCreate(sanitizedQuestions, { returning: true });
     return {
       success: true,
       importedCount: created.length,
-      message: `Successfully imported ${created.length} questions into Question Bank 🎯`
+      questionIds: created.map(q => q.id),
+      questions: created,
+      message: `Successfully imported ${created.length} questions 🎯`
     };
   }
 

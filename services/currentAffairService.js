@@ -122,9 +122,37 @@ class CurrentAffairService {
    * Create Current Affair article
    */
   async createCurrentAffair(data, userId) {
-    const { titleEnglish, titleHindi } = data;
+    const titleEnglish = data.titleEnglish || data.title || null;
+    const titleHindi = data.titleHindi || null;
     if (!titleEnglish && !titleHindi) {
       const err = new Error('Current affairs title is required');
+      err.statusCode = 400;
+      throw err;
+    }
+
+    const categoryAliases = {
+      rajasthan: 'rajasthan_special',
+      schemes: 'schemes_policies',
+      economy: 'economy_budget',
+      science: 'science_tech',
+      sports: 'awards_sports'
+    };
+    const validCategories = [
+      'rajasthan_special',
+      'national',
+      'international',
+      'schemes_policies',
+      'awards_sports',
+      'economy_budget',
+      'science_tech',
+      'environment'
+    ];
+    let normalizedCategory = data.category || 'rajasthan_special';
+    if (categoryAliases[normalizedCategory]) {
+      normalizedCategory = categoryAliases[normalizedCategory];
+    }
+    if (!validCategories.includes(normalizedCategory)) {
+      const err = new Error(`Invalid category. Allowed: ${validCategories.join(', ')}`);
       err.statusCode = 400;
       throw err;
     }
@@ -139,6 +167,8 @@ class CurrentAffairService {
     const article = await CurrentAffair.create({
       ...data,
       titleEnglish: titleEnglish || titleHindi,
+      titleHindi,
+      category: normalizedCategory,
       slug: data.slug || uniqueSlug,
       date: data.date || new Date().toISOString().split('T')[0],
       publishedBy: userId || null
