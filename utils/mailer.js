@@ -1,29 +1,65 @@
 const nodemailer = require('nodemailer');
 require('dotenv').config();
 
-const emailUser = (process.env.EMAIL_USER || process.env.MAIL_EMAIL || '').trim();
+const smtpHost = (process.env.SMTP_HOST || '').trim();
+const smtpPort = parseInt(process.env.SMTP_PORT || '465', 10);
+const smtpSecure = process.env.SMTP_SECURE !== undefined
+  ? process.env.SMTP_SECURE === 'true'
+  : smtpPort === 465;
+
+const emailUser = (process.env.SMTP_USER || process.env.EMAIL_USER || process.env.MAIL_EMAIL || '').trim();
 // Handle app passwords with or without spaces
-const emailPass = (process.env.EMAIL_PASS || process.env.MAIL_PASS || '').replace(/\s+/g, '');
+const emailPass = (process.env.SMTP_PASS || process.env.EMAIL_PASS || process.env.MAIL_PASS || '').replace(/\s+/g, '');
+const emailFromAddress = (process.env.EMAIL_FROM || process.env.MAIL_FROM || emailUser || 'noreply@rajexamvault.com').trim();
 
-const transporter = nodemailer.createTransport({
-  service: 'gmail',
-  auth: {
-    user: emailUser,
-    pass: emailPass
-  }
-});
+const getFromAddress = (displayName = 'Raj Exam Vault') =>
+  emailFromAddress.includes('<') ? emailFromAddress : `"${displayName}" <${emailFromAddress}>`;
 
-// Verify SMTP connection on startup
-if (emailUser && emailPass) {
-  transporter.verify((error, success) => {
-    if (error) {
-      console.error('❌ [Nodemailer SMTP Connection Error]:', error.message);
-    } else {
-      console.log(`✅ [Nodemailer SMTP]: Successfully authenticated with Gmail as ${emailUser}`);
+const transportConfig = smtpHost
+  ? {
+      host: smtpHost,
+      port: smtpPort,
+      secure: smtpSecure,
+      auth: emailUser && emailPass ? { user: emailUser, pass: emailPass } : undefined,
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
+      socketTimeout: 15000
     }
-  });
-} else {
-  console.warn('⚠️ [Nodemailer Warning]: EMAIL_USER or EMAIL_PASS not set in .env');
+  : {
+      host: 'smtp.gmail.com',
+      port: 465,
+      secure: true,
+      auth: {
+        user: emailUser,
+        pass: emailPass
+      },
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
+      socketTimeout: 15000
+    };
+
+const transporter = nodemailer.createTransport(transportConfig);
+
+const isTestRun = process.env.NODE_ENV === 'test' || process.execArgv.includes('--test');
+
+// Verify SMTP connection on startup (skip during automated unit tests)
+if (!isTestRun) {
+  if (emailUser && emailPass) {
+    transporter.verify((error) => {
+      if (error) {
+        console.error('❌ [Nodemailer SMTP Connection Error]:', error.message);
+        if (error.responseCode === 535 || /535-5\.7\.8|BadCredentials/i.test(error.message)) {
+          console.warn(
+            '💡 [Mailer Hint]: Gmail rejected EMAIL_USER/EMAIL_PASS. Generate a fresh 16-char Google App Password at https://myaccount.google.com/apppasswords (requires 2-Step Verification) or configure SMTP_HOST/SMTP_PORT/SMTP_USER/SMTP_PASS.'
+          );
+        }
+      } else {
+        console.log(`✅ [Nodemailer SMTP]: Authenticated as ${emailUser} via ${smtpHost || 'smtp.gmail.com'}`);
+      }
+    });
+  } else {
+    console.warn('⚠️ [Nodemailer Warning]: EMAIL_USER or EMAIL_PASS not set in .env');
+  }
 }
 
 // Helper to generate 6 digit numeric OTP
@@ -37,7 +73,7 @@ const generateOtp = () => {
 const sendSignupOtpEmail = async (toEmail, userName, otp) => {
   console.log(`📧 [Mailer]: Preparing to send Signup OTP to: ${toEmail} from ${emailUser}...`);
   const mailOptions = {
-    from: `"Raj Exam Vault" <${emailUser}>`,
+    from: getFromAddress('Raj Exam Vault'),
     to: toEmail,
     subject: '🔐 Verify Your Email - Raj Exam Vault',
     html: `
@@ -87,7 +123,7 @@ const sendSignupOtpEmail = async (toEmail, userName, otp) => {
  */
 const sendResetPasswordOtpEmail = async (toEmail, userName, otp) => {
   const mailOptions = {
-    from: `"Raj Exam Vault" <${emailUser}>`,
+    from: getFromAddress('Raj Exam Vault'),
     to: toEmail,
     subject: '🔑 Password Reset OTP - Raj Exam Vault',
     html: `
@@ -152,7 +188,7 @@ const generateInviteToken = () => {
 const sendAdminInvitationEmail = async (toEmail, userName, tempPassword, setupLink, expiryHours = 24) => {
   console.log(`📧 [Mailer]: Preparing to send Admin Invitation to: ${toEmail}...`);
   const mailOptions = {
-    from: `"Raj Exam Vault" <${emailUser}>`,
+    from: getFromAddress('Raj Exam Vault'),
     to: toEmail,
     subject: '🛡️ Admin Account Created - Set Your Password | Raj Exam Vault',
     html: `
@@ -229,7 +265,7 @@ const sendBugResolvedEmail = async (toEmail, userName, bugTitle, resolutionNotes
   const finalCheckLink = checkLink || process.env.FRONTEND_URL || 'https://raj-exam-vault-frontend.vercel.app';
   
   const mailOptions = {
-    from: `"Raj Exam Vault Support" <${emailUser}>`,
+    from: getFromAddress('Raj Exam Vault Support'),
     to: toEmail,
     subject: `✅ Your Bug is Fixed! Now Check: ${bugTitle || 'Reported Issue'} | Raj Exam Vault`,
     html: `
