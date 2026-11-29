@@ -65,13 +65,11 @@ class AuthService {
       expiresAt
     });
 
-    // Send email with OTP (fail-safe so signup flow completes and OTP is created in DB)
-    try {
-      await EmailService.sendSignupOtp(normalizedEmail, name, otp);
-    } catch (emailErr) {
+    // Send email with OTP asynchronously so signup responds immediately
+    EmailService.sendSignupOtp(normalizedEmail, name, otp).catch((emailErr) => {
       console.error('Email dispatch error during signup:', emailErr?.message || emailErr);
       console.log(`\n========================================\n[SIGNUP OTP for ${normalizedEmail}]: ${otp}\n========================================\n`);
-    }
+    });
 
     return {
       email: normalizedEmail,
@@ -164,12 +162,10 @@ class AuthService {
       expiresAt
     });
 
-    try {
-      await EmailService.sendSignupOtp(normalizedEmail, user.name, otp);
-    } catch (emailErr) {
+    EmailService.sendSignupOtp(normalizedEmail, user.name, otp).catch((emailErr) => {
       console.error('Email dispatch error during resend OTP:', emailErr?.message || emailErr);
       console.log(`\n========================================\n[RESEND OTP for ${normalizedEmail}]: ${otp}\n========================================\n`);
-    }
+    });
 
     return {
       message: 'New verification OTP sent to your email.'
@@ -246,12 +242,10 @@ class AuthService {
       expiresAt
     });
 
-    try {
-      await EmailService.sendPasswordResetOtp(normalizedEmail, user.name, otp);
-    } catch (emailErr) {
+    EmailService.sendPasswordResetOtp(normalizedEmail, user.name, otp).catch((emailErr) => {
       console.error('Email dispatch error during forgot password:', emailErr?.message || emailErr);
       console.log(`\n========================================\n[PASSWORD RESET OTP for ${normalizedEmail}]: ${otp}\n========================================\n`);
-    }
+    });
 
     return {
       email: normalizedEmail,

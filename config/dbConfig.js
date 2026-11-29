@@ -18,10 +18,17 @@ const sequelizeOptions = {
 
 if (appConfig.db.ssl) {
   sequelizeOptions.dialectOptions = {
+    enableKeepAlive: true,
+    keepAliveInitialDelay: 10000,
     ssl: {
       require: true,
       rejectUnauthorized: false
     }
+  };
+} else {
+  sequelizeOptions.dialectOptions = {
+    enableKeepAlive: true,
+    keepAliveInitialDelay: 10000
   };
 }
 

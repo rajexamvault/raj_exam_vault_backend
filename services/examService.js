@@ -1,5 +1,8 @@
 const { Exam, StudyMaterial, ExamStage, MockTest, Question, User, Subject, sequelize } = require('../models');
-const { Op } = require('sequelize');
+const { Op, fn, col } = require('sequelize');
+const cache = require('../utils/cache');
+
+const EXAM_CACHE_PREFIX = 'exams:';
 
 class ExamService {
   /**
@@ -9,6 +12,18 @@ class ExamService {
     const page = parseInt(query.page) || 1;
     const limit = parseInt(query.limit) || 20;
     const offset = (page - 1) * limit;
+
+    const cacheKey = `${EXAM_CACHE_PREFIX}list:${JSON.stringify({
+      page,
+      limit,
+      status: query.status || 'all',
+      category: query.category || 'all',
+      examType: query.examType || 'all',
+      isFeatured: query.isFeatured ?? 'all',
+      search: (query.search || '').trim()
+    })}`;
+    const cached = cache.get(cacheKey);
+    if (cached) return cached;
 
     const where = {};
 
@@ -51,74 +66,108 @@ class ExamService {
       order: [
         ['displayOrder', 'ASC'],
         ['createdAt', 'DESC']
-      ],
-      include: [
-        {
-          model: Subject,
-          as: 'subjects',
-          attributes: ['id', 'name', 'code', 'icon', 'color', 'displayOrder'],
-          required: false
-        },
-        {
-          model: StudyMaterial,
-          as: 'materials',
-          attributes: ['id', 'materialType', 'isFree', 'year', 'status'],
-          required: false
-        },
-        {
-          model: ExamStage,
-          as: 'stages',
-          attributes: ['id', 'name', 'stageOrder'],
-          required: false
-        },
-        {
-          model: MockTest,
-          as: 'mockTests',
-          attributes: ['id', 'testType', 'isFree', 'status'],
-          required: false
-        },
-        {
-          model: Question,
-          as: 'questions',
-          attributes: ['id'],
-          required: false
-        }
-      ],
-      distinct: true
+      ]
     });
 
-    // Format exams with counts of pyqs, notes, etc.
+    const examIds = exams.map((e) => e.id);
+    if (examIds.length === 0) {
+      const emptyRes = {
+        exams: [],
+        pagination: { totalItems: count, totalPages: Math.ceil(count / limit), currentPage: page, limit }
+      };
+      cache.set(cacheKey, emptyRes, 30000);
+      return emptyRes;
+    }
+
+    // Parallelize lightweight aggregate queries instead of 5-table Cartesian JOIN
+    const [subjectsRows, materialRows, stageCounts, testCounts, questionCounts] = await Promise.all([
+      Subject.findAll({
+        where: { examId: { [Op.in]: examIds } },
+        attributes: ['id', 'examId', 'name', 'code', 'icon', 'color', 'displayOrder'],
+        order: [['displayOrder', 'ASC']],
+        raw: true
+      }),
+      StudyMaterial.findAll({
+        where: { examId: { [Op.in]: examIds } },
+        attributes: ['examId', 'materialType', 'isFree', 'status', [fn('COUNT', col('id')), 'cnt']],
+        group: ['examId', 'materialType', 'isFree', 'status'],
+        raw: true
+      }),
+      ExamStage.findAll({
+        where: { examId: { [Op.in]: examIds } },
+        attributes: ['examId', [fn('COUNT', col('id')), 'cnt']],
+        group: ['examId'],
+        raw: true
+      }),
+      MockTest.findAll({
+        where: { examId: { [Op.in]: examIds } },
+        attributes: ['examId', [fn('COUNT', col('id')), 'cnt']],
+        group: ['examId'],
+        raw: true
+      }),
+      Question.findAll({
+        where: { examId: { [Op.in]: examIds } },
+        attributes: ['examId', [fn('COUNT', col('id')), 'cnt']],
+        group: ['examId'],
+        raw: true
+      })
+    ]);
+
+    const subjectsByExam = new Map();
+    for (const s of subjectsRows) {
+      if (!subjectsByExam.has(s.examId)) subjectsByExam.set(s.examId, []);
+      subjectsByExam.get(s.examId).push(s);
+    }
+
+    const materialStatsByExam = new Map();
+    for (const m of materialRows) {
+      if (!materialStatsByExam.has(m.examId)) {
+        materialStatsByExam.set(m.examId, { total: 0, pyq: 0, notes: 0, syllabus: 0, free: 0 });
+      }
+      const st = materialStatsByExam.get(m.examId);
+      const cnt = parseInt(m.cnt || 0, 10);
+      const isPub = m.status === 'published' || m.status === 'active';
+      st.total += cnt;
+      if (isPub) {
+        if (m.materialType === 'pyq') st.pyq += cnt;
+        if (m.materialType === 'notes') st.notes += cnt;
+        if (m.materialType === 'syllabus' || m.materialType === 'syllabus_pdf') st.syllabus += cnt;
+        if (m.isFree) st.free += cnt;
+      }
+    }
+
+    const toCountMap = (rows) => {
+      const map = new Map();
+      for (const r of rows) map.set(r.examId, parseInt(r.cnt || 0, 10));
+      return map;
+    };
+    const stageMap = toCountMap(stageCounts);
+    const testMap = toCountMap(testCounts);
+    const questionMap = toCountMap(questionCounts);
+
     const formattedExams = exams.map((exam) => {
       const plain = exam.get({ plain: true });
-      const materials = plain.materials || [];
-      const stages = plain.stages || [];
-      const mockTests = plain.mockTests || [];
-      const questions = plain.questions || [];
-      const subjects = plain.subjects || [];
-
-      const pyqCount = materials.filter((m) => m.materialType === 'pyq' && (m.status === 'published' || m.status === 'active')).length;
-      const notesCount = materials.filter((m) => m.materialType === 'notes' && (m.status === 'published' || m.status === 'active')).length;
-      const syllabusCount = materials.filter((m) => (m.materialType === 'syllabus' || m.materialType === 'syllabus_pdf') && (m.status === 'published' || m.status === 'active')).length;
-      const freeCount = materials.filter((m) => m.isFree && (m.status === 'published' || m.status === 'active')).length;
+      const subjects = subjectsByExam.get(plain.id) || [];
+      const mat = materialStatsByExam.get(plain.id) || { total: 0, pyq: 0, notes: 0, syllabus: 0, free: 0 };
 
       return {
         ...plain,
         subjects,
         stats: {
-          totalMaterials: materials.length,
-          pyqCount,
-          notesCount,
-          syllabusCount,
-          freeCount,
-          stageCount: stages.length,
+          totalMaterials: mat.total,
+          pyqCount: mat.pyq,
+          notesCount: mat.notes,
+          syllabusCount: mat.syllabus,
+          freeCount: mat.free,
+          stageCount: stageMap.get(plain.id) || 0,
           subjectCount: subjects.length,
-          testCount: mockTests.length,
-          questionCount: questions.length
+          testCount: testMap.get(plain.id) || 0,
+          questionCount: questionMap.get(plain.id) || 0
         }
       };
     });
 
-    return {
+    const result = {
       exams: formattedExams,
       pagination: {
         totalItems: count,
@@ -127,6 +176,8 @@ class ExamService {
         limit
       }
     };
+    cache.set(cacheKey, result, 30000);
+    return result;
   }
 
   /**
@@ -274,6 +325,7 @@ class ExamService {
       displayOrder: count + 1
     });
 
+    cache.invalidatePrefix(EXAM_CACHE_PREFIX);
     return newSubject;
   }
 
@@ -365,20 +417,18 @@ class ExamService {
     });
 
     // Create mandatory dynamic subjects
-    const createdSubjects = [];
-    for (let i = 0; i < subjectList.length; i++) {
-      const sName = subjectList[i];
-      const created = await Subject.create({
+    const createdSubjects = await Subject.bulkCreate(
+      subjectList.map((sName, i) => ({
         examId: newExam.id,
         stageId: null,
         name: sName,
         displayOrder: i + 1,
         icon: 'BookOpen',
         color: 'blue'
-      });
-      createdSubjects.push(created);
-    }
+      }))
+    );
 
+    cache.invalidatePrefix(EXAM_CACHE_PREFIX);
     const plainExam = newExam.get({ plain: true });
     plainExam.subjects = createdSubjects;
     return plainExam;
@@ -498,6 +548,7 @@ class ExamService {
     }
 
     await exam.update(fieldsToUpdate);
+    cache.invalidatePrefix(EXAM_CACHE_PREFIX);
 
     const updatedExam = await Exam.findByPk(id, {
       include: [
@@ -523,6 +574,7 @@ class ExamService {
     }
 
     await exam.destroy();
+    cache.invalidatePrefix(EXAM_CACHE_PREFIX);
     return { message: 'Exam and all associated study materials deleted successfully.' };
   }
 }

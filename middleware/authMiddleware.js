@@ -1,6 +1,14 @@
 const jwt = require('jsonwebtoken');
 const { User, Role, Permission } = require('../models');
 const appConfig = require('../config/appConfig');
+const cache = require('../utils/cache');
+
+const USER_CACHE_PREFIX = 'auth_user:';
+const USER_CACHE_TTL_MS = 30000; // 30s
+
+const invalidateUserCache = (userId) => {
+  if (userId) cache.del(`${USER_CACHE_PREFIX}${userId}`);
+};
 
 /**
  * Protect route with JWT authentication
@@ -16,10 +24,17 @@ const protect = async (req, res, next) => {
       token = req.headers.authorization.split(' ')[1];
       const decoded = jwt.verify(token, appConfig.jwt.secret);
 
-      // Find active user and exclude password
-      const user = await User.findByPk(decoded.id, {
-        attributes: { exclude: ['password'] }
-      });
+      const cacheKey = `${USER_CACHE_PREFIX}${decoded.id}`;
+      let user = cache.get(cacheKey);
+      if (!user) {
+        // Find active user and exclude password
+        user = await User.findByPk(decoded.id, {
+          attributes: { exclude: ['password'] }
+        });
+        if (user) {
+          cache.set(cacheKey, user, USER_CACHE_TTL_MS);
+        }
+      }
 
       if (!user) {
         return res.status(401).json({
@@ -190,5 +205,6 @@ module.exports = {
   hasPermission,
   requireRoot,
   requireSuperAdmin,
-  requireAdminOrSuperAdmin
+  requireAdminOrSuperAdmin,
+  invalidateUserCache
 };

@@ -13,51 +13,40 @@ class SuperAdminService {
    * Get Superadmin dashboard KPIs and overview stats
    */
   static async getDashboardStats() {
-    const totalUsers = await User.count({ where: { role: 'user' } });
-    const totalAdmins = await User.count({ 
-      where: { 
-        role: { [Op.in]: ['admin', 'superadmin'] } 
-      } 
-    });
-    const activeAdmins = await User.count({ 
-      where: { 
-        role: { [Op.in]: ['admin', 'superadmin'] }, 
-        status: 'active',
-        isPasswordSet: true 
-      } 
-    });
-    
+    const cache = require('../utils/cache');
+    const cached = cache.get('superadmin:stats');
+    if (cached) return cached;
+
     const now = new Date();
-    const pendingInvites = await User.count({
-      where: {
-        role: { [Op.in]: ['admin', 'superadmin'] },
-        isPasswordSet: false,
-        inviteTokenExpiry: { [Op.gt]: now }
-      }
-    });
+    const [
+      totalUsers,
+      totalAdmins,
+      activeAdmins,
+      pendingInvites,
+      expiredInvites,
+      totalExams,
+      totalMaterials,
+      totalPyqs,
+      totalNotes,
+      totalBugs,
+      pendingBugs,
+      resolvedBugs
+    ] = await Promise.all([
+      User.count({ where: { role: 'user' } }),
+      User.count({ where: { role: { [Op.in]: ['admin', 'superadmin'] } } }),
+      User.count({ where: { role: { [Op.in]: ['admin', 'superadmin'] }, status: 'active', isPasswordSet: true } }),
+      User.count({ where: { role: { [Op.in]: ['admin', 'superadmin'] }, isPasswordSet: false, inviteTokenExpiry: { [Op.gt]: now } } }),
+      User.count({ where: { role: { [Op.in]: ['admin', 'superadmin'] }, isPasswordSet: false, inviteTokenExpiry: { [Op.lt]: now } } }),
+      Exam.count(),
+      StudyMaterial.count(),
+      StudyMaterial.count({ where: { materialType: 'pyq' } }),
+      StudyMaterial.count({ where: { materialType: 'notes' } }),
+      BugReport.count().catch(() => 0),
+      BugReport.count({ where: { status: { [Op.in]: ['open', 'investigating'] } } }).catch(() => 0),
+      BugReport.count({ where: { status: 'resolved' } }).catch(() => 0)
+    ]);
 
-    const expiredInvites = await User.count({
-      where: {
-        role: { [Op.in]: ['admin', 'superadmin'] },
-        isPasswordSet: false,
-        inviteTokenExpiry: { [Op.lt]: now }
-      }
-    });
-
-    const totalExams = await Exam.count();
-    const totalMaterials = await StudyMaterial.count();
-    const totalPyqs = await StudyMaterial.count({ where: { materialType: 'pyq' } });
-    const totalNotes = await StudyMaterial.count({ where: { materialType: 'notes' } });
-    
-    const totalBugs = await BugReport.count().catch(() => 0);
-    const pendingBugs = await BugReport.count({
-      where: { status: { [Op.in]: ['open', 'investigating'] } }
-    }).catch(() => 0);
-    const resolvedBugs = await BugReport.count({
-      where: { status: 'resolved' }
-    }).catch(() => 0);
-
-    return {
+    const result = {
       totalUsers,
       totalAdmins,
       activeAdmins,
@@ -71,6 +60,9 @@ class SuperAdminService {
       pendingBugs,
       resolvedBugs
     };
+
+    cache.set('superadmin:stats', result, 15000);
+    return result;
   }
 
 
@@ -172,12 +164,10 @@ class SuperAdminService {
     // Build 24-hour activation link
     const setupLink = `${FRONTEND_URL}/admin/setup-password?token=${inviteToken}&email=${encodeURIComponent(normalizedEmail)}`;
 
-    // Send invitation email
-    try {
-      await EmailService.sendAdminInvitation(normalizedEmail, name.trim(), tempPassword, setupLink, 24);
-    } catch (mailError) {
-      console.error('Failed to send admin invitation email:', mailError);
-    }
+    // Send invitation email asynchronously so API responds immediately
+    EmailService.sendAdminInvitation(normalizedEmail, name.trim(), tempPassword, setupLink, 24).catch((mailError) => {
+      console.error('Failed to send admin invitation email:', mailError?.message || mailError);
+    });
 
     return {
       admin: formatAdminResponse(admin),

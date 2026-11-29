@@ -15,10 +15,10 @@ const appConfig = {
     ssl: process.env.DB_SSL === 'true' || process.env.DB_SSL === 'REQUIRED',
     logging: process.env.NODE_ENV === 'development' ? false : false,
     pool: {
-      max: parseInt(process.env.DB_POOL_MAX || '15', 10),
-      min: parseInt(process.env.DB_POOL_MIN || '0', 10),
+      max: parseInt(process.env.DB_POOL_MAX || '20', 10),
+      min: parseInt(process.env.DB_POOL_MIN || '2', 10),
       acquire: 30000,
-      idle: 10000
+      idle: 60000
     }
   },
 
